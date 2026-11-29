@@ -12,7 +12,7 @@ Data unpacking is based on Víctor M. Hernández-Rocamora's jwsProcessor (https:
 
 ## Installation and Usage
 ------------
-1. Download Python (>= 3.8).
+1. Download Python (>= 3.11).
 2. Install with `pip install jws2txt`.
 3. To convert files, run the following command in your terminal. Replace <input_path> with the path to a folder containing JWS or JWB files, or to a single file, and <output_folder_path> with the path to the desired output folder:
 ```bash

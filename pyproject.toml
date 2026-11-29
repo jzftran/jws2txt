@@ -11,7 +11,7 @@ authors = [
 ]
 description = "A JASCO file (*.jws and *.jwb) to text file converter."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "olefile~=0.47",
 ]
