@@ -39,11 +39,7 @@ from struct import unpack
 from typing import (
     TYPE_CHECKING,
     Any,
-    Generator,
-    Iterator,
     Literal,
-    Optional,
-    Sequence,
     TextIO,
 )
 
@@ -52,7 +48,9 @@ import olefile as ofio
 from .metadata import extract_metadata, format_metadata_header
 
 if TYPE_CHECKING:
+    from collections.abc import Generator, Iterator, Sequence
     from os import PathLike
+
 
 DATAINFO_FMT = "<LLLLLLdddLLLLdddd"
 
@@ -66,13 +64,13 @@ CHANNELS_DEFINITIONS = {
 }
 
 MINIMUM_DATA_SIZE = 96
-MetadataMode = Optional[Literal["header", "json", "both"]]
+MetadataMode = [Literal["header", "json", "both"]] | None
 
 
 @contextmanager
 def _open_text(
     target: str | PathLike[str] | TextIO,
-) -> Generator[TextIO, None, None]:
+) -> Generator[TextIO]:
     """Yield a writable text stream, appending to file paths."""
     if isinstance(
         target,

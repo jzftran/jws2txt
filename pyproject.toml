@@ -35,7 +35,7 @@ path = "jws2txt/__init__.py"
 
 [tool.ruff]
 line-length = 80
-target-version = "py38"
+target-version = "py315"
 
 [tool.ruff.lint]
 select = ["ALL"]

@@ -7,12 +7,14 @@ from __future__ import annotations
 import datetime as dt
 import re
 import struct
-from typing import TYPE_CHECKING, Any, Callable, Sequence
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Sequence
+
     from olefile import OleFileIO
 
-OLE_EPOCH = dt.datetime(1899, 12, 30, tzinfo=dt.timezone.utc)
+OLE_EPOCH = dt.datetime(1899, 12, 30, tzinfo=dt.UTC)
 
 WAVELENGTH_CODE = 268435715  # DataInfo code for a wavelength axis
 _INSTRUMENT_PREFIXES = ("J-", "V-", "FP-")

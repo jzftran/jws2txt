@@ -7,7 +7,7 @@ from __future__ import annotations
 import argparse
 import csv
 import logging
-from enum import Enum
+from enum import StrEnum
 from itertools import chain
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
@@ -22,7 +22,7 @@ _TRUE_VALUES = frozenset({"yes", "true", "t", "y", "1"})
 _FALSE_VALUES = frozenset({"no", "false", "f", "n", "0"})
 
 
-class MetadataMode(str, Enum):
+class MetadataMode(StrEnum):
     """Define supported metadata export modes.
 
     Attributes:
