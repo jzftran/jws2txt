@@ -1,3 +1,4 @@
+# Copyright 2026 Józef Tran
 """Tests for jws2txt main module."""
 
 from argparse import ArgumentTypeError

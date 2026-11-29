@@ -1,3 +1,5 @@
+# Copyright 2026 Józef Tran
+
 """Read and export spectral data from JASCO JWS and JWB files.
 
 This module provides functionality for parsing JASCO binary data files

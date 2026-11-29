@@ -1,3 +1,5 @@
+# Copyright 2026 Józef Tran
+
 """Tests for jws2txt metadata extraction and writing."""
 
 import argparse
@@ -37,7 +39,9 @@ class TestMetadataStructure:
         meta = hg_file.metadata
         assert meta["sample"]["name"] == "HK14_CN"
         assert meta["sample"]["comment"] == "1mm"
-        assert meta["sample"]["description"] == "TRIS 10mM NaF 5mM CN 50uM Hk14"
+        assert (
+            meta["sample"]["description"] == "TRIS 10mM NaF 5mM CN 50uM Hk14"
+        )
 
     def test_metadata_parameters(self, hg_file) -> None:
         """Test measurement parameters are correctly extracted."""

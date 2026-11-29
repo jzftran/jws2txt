@@ -1,3 +1,5 @@
+# Copyright 2026 Józef Tran
+
 """Shared pytest fixtures for jws2txt tests."""
 
 import pytest

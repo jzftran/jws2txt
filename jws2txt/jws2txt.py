@@ -1,3 +1,5 @@
+# Copyright 2026 Józef Tran
+
 """Provide a command-line interface for converting JASCO spectral files."""
 
 from __future__ import annotations
@@ -105,11 +107,8 @@ def iter_input_files(in_path: Path) -> Iterator[Path]:
             yield path
 
 
-def str2bool(value: str | bool) -> bool:
+def str2bool(value: str) -> bool:
     """Convert a string representation of a boolean into a bool."""
-    if isinstance(value, bool):
-        return value
-
     normalized = value.strip().lower()
 
     if normalized in _TRUE_VALUES:

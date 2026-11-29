@@ -1,3 +1,5 @@
+# Copyright 2026 Józef Tran
+
 """Tests for jws2txt helpers module."""
 
 import csv

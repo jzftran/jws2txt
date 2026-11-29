@@ -1,8 +1,10 @@
+# Copyright 2026 Józef Tran
+
 """Extract and format metadata from JASCO JWS/JWB (OLE) files."""
 
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 import re
 import struct
 from typing import TYPE_CHECKING, Any, Callable, Sequence
@@ -10,7 +12,7 @@ from typing import TYPE_CHECKING, Any, Callable, Sequence
 if TYPE_CHECKING:
     from olefile import OleFileIO
 
-OLE_EPOCH = datetime.datetime(1899, 12, 30, tzinfo=datetime.timezone.utc)
+OLE_EPOCH = dt.datetime(1899, 12, 30, tzinfo=dt.timezone.utc)
 
 WAVELENGTH_CODE = 268435715  # DataInfo code for a wavelength axis
 _INSTRUMENT_PREFIXES = ("J-", "V-", "FP-")
@@ -94,10 +96,10 @@ def parse_ole_date(days: float) -> str | None:
     if days <= 0:
         return None
     try:
-        dt = OLE_EPOCH + datetime.timedelta(days=days)
+        ole_datetime = OLE_EPOCH + dt.timedelta(days=days)
     except (OverflowError, ValueError):
         return None
-    return dt.strftime("%Y-%m-%d %H:%M:%S")
+    return ole_datetime.strftime("%Y-%m-%d %H:%M:%S")
 
 
 def _decode(chunk: bytes) -> str:
@@ -236,7 +238,7 @@ def _extract_module_strings(data: bytes) -> list[str]:
     return strings
 
 
-def parse_module_info(data: bytes) -> dict[str, Any]:
+def parse_module_info(data: bytes) -> dict[str, Any]:  # noqa: PLR0912, C901
     """Parse ModuleInfo stream: hardware model, serial, and accessories."""
     if len(data) < 8:
         return {}
@@ -372,7 +374,7 @@ def _temperature_ramp(props: dict[int, Any]) -> dict[str, Any] | None:
     return ramp
 
 
-def parse_meas_param(data: bytes) -> dict[str, Any]:
+def parse_meas_param(data: bytes) -> dict[str, Any]:  # noqa: C901
     """Parse MeasParam stream containing instrument parameters."""
     if len(data) < 12:
         return {}
@@ -487,7 +489,7 @@ def _read_stream(ole: OleFileIO[str], name: str) -> bytes:
     return ole.openstream(name).read() if ole.exists(name) else b""
 
 
-def extract_metadata(
+def extract_metadata(  # noqa: PLR0913, PLR0917
     ole: OleFileIO[str],
     npoints: int = 0,
     x_first: float = 0.0,
