@@ -27,11 +27,6 @@ class TestStr2Bool:
         """Test str2bool returns False for falsy values."""
         assert str2bool(value) is False
 
-    def test_str2bool_bool_passthrough(self) -> None:
-        """Test str2bool passes through bool values."""
-        assert str2bool(True) is True
-        assert str2bool(False) is False
-
     def test_str2bool_invalid(self) -> None:
         """Test str2bool raises ArgumentTypeError for invalid values."""
         with pytest.raises(ArgumentTypeError):

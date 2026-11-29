@@ -64,7 +64,7 @@ CHANNELS_DEFINITIONS = {
 }
 
 MINIMUM_DATA_SIZE = 96
-MetadataMode = [Literal["header", "json", "both"]] | None
+MetadataMode = Literal["header", "json", "both"] | None
 
 
 @contextmanager

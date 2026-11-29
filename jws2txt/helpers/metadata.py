@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
     from olefile import OleFileIO
 
-OLE_EPOCH = dt.datetime(1899, 12, 30, tzinfo=dt.UTC)
+OLE_EPOCH = dt.datetime(1899, 12, 30, tzinfo=dt.timezone.utc)
 
 WAVELENGTH_CODE = 268435715  # DataInfo code for a wavelength axis
 _INSTRUMENT_PREFIXES = ("J-", "V-", "FP-")
